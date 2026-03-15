@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SportArena — Фигурное катание</title>
+  <link rel="stylesheet" href="/css/figure-skating.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⛸️</text></svg>">
+</head>
+
+<body>
+  <a href="#main" class="skip-link">Перейти к содержимому</a>
+  <div id="header"></div>
+
+  <main id="main" class="container page">
+    <section class="hero">
+      <div class="hero-content">
+        <p class="kicker">Фигурное катание</p>
+        <h1>Оценки, элементы и короткая соревновательная сводка</h1>
+        <p class="lead">Фигурное катание сочетает технику, артистизм и сложность элементов. Итоговый балл формируется из
+          технической оценки и компонентов программы.</p>
+      </div>
+      <img src="/images/figure_skating.webp" alt="Спортивное мероприятие на арене" class="hero-image">
+    </section>
+
+    <section class="interactive-block calculator">
+      <div>
+        <h2>Попробуй калькулятор оценки</h2>
+        <p>Введи техническую оценку и компоненты, чтобы увидеть итоговый результат проката.</p>
+      </div>
+      <div class="inputs">
+        <label>Техника (TES)<input type="number" id="tes" value="38.40" step="0.1"></label>
+        <label>Компоненты (PCS)<input type="number" id="pcs" value="31.75" step="0.1"></label>
+        <label>Штрафы<input type="number" id="deductions" value="1" step="0.1"></label>
+      </div>
+      <div class="result-box">
+        Итоговый балл: <strong id="totalScore">69.15</strong>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <article class="card">
+        <h3>О виде спорта</h3>
+        <p>Спортсмены исполняют прыжки, вращения, дорожки шагов и хореографические связки. Судьи оценивают как сложность
+          элементов, так и качество исполнения программы.</p>
+      </article>
+      <article class="card">
+        <h3>Ключевые компоненты</h3>
+        <p>Важны чистота выезда с прыжка, амплитуда вращений, музыкальность, связность программы и общее впечатление.
+          Даже мелкая ошибка может заметно снизить итоговую оценку.</p>
+      </article>
+      <article class="card stat-card">
+        <h3>Лучшие элементы проката</h3>
+        <ul>
+          <li>Тройной лутц — +2.10 GOE</li>
+          <li>Комбинация 3T+2T — +1.25 GOE</li>
+          <li>Вращение 4-го уровня — +0.80 GOE</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="table-section">
+      <div class="section-head">
+        <h2>Программа сегодня</h2>
+        <p>Промежуточные результаты</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Место</th>
+            <th>Спортсмен</th>
+            <th>Страна</th>
+            <th>TES</th>
+            <th>PCS</th>
+            <th>Итог</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Анна Миронова</td>
+            <td>Россия</td>
+            <td>39.12</td>
+            <td>33.44</td>
+            <td>72.56</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Ева Ларсен</td>
+            <td>Норвегия</td>
+            <td>37.80</td>
+            <td>32.10</td>
+            <td>69.90</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Мария Коваль</td>
+            <td>Беларусь</td>
+            <td>36.95</td>
+            <td>31.88</td>
+            <td>68.83</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>София Орлова</td>
+            <td>Казахстан</td>
+            <td>35.40</td>
+            <td>31.20</td>
+            <td>66.60</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script>
+    fetch("/templates/header.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("header").innerHTML = data;
+      });
+
+    fetch("/templates/footer.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("footer").innerHTML = data;
+      });
+    const tes = document.getElementById('tes');
+    const pcs = document.getElementById('pcs');
+    const deductions = document.getElementById('deductions');
+    const totalScore = document.getElementById('totalScore');
+
+    function calcTotal() {
+      const total = (+tes.value || 0) + (+pcs.value || 0) - (+deductions.value || 0);
+      totalScore.textContent = total.toFixed(2);
+    }
+
+    [tes, pcs, deductions].forEach(input => input.addEventListener('input', calcTotal));
+  </script>
+</body>
+
+</html>

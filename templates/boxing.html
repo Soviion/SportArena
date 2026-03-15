@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SportArena — Бокс</title>
+  <link rel="stylesheet" href="/css/boxing.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥊</text></svg>">
+</head>
+
+<body>
+  <a href="#main" class="skip-link">Перейти к содержимому</a>
+  <div id="header"></div>
+
+  <main id="main" class="container page">
+    <section class="hero">
+      <div class="hero-content">
+        <p class="kicker">Бокс</p>
+        <h1>Раунды, судейские оценки и разбор поединка</h1>
+        <p class="lead">В боксе важны точность ударов, контроль дистанции, защита и активность по ходу раунда. Судьи
+          оценивают преимущество по каждому отрезку боя.</p>
+      </div>
+      <img src="/images/boxing.jpg" alt="Спортивная арена" class="hero-image">
+    </section>
+
+    <section class="interactive-block boxing-panel">
+      <div>
+        <h2>Попробуй себя судьей раудна</h2>
+        <p>Выбери победителя раунда и посмотри, кто ведёт по очкам.</p>
+      </div>
+      <div class="judge-score">
+        <div class="fighter">Красный угол: <strong id="redScore">0</strong></div>
+        <div class="fighter">Синий угол: <strong id="blueScore">0</strong></div>
+      </div>
+      <div class="buttons">
+        <button onclick="scoreRound('red')">Раунд красному</button>
+        <button onclick="scoreRound('blue')">Раунд синему</button>
+        <button class="muted" onclick="resetCard()">Сброс</button>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <article class="card">
+        <h3>О виде спорта</h3>
+        <p>Боксёры соревнуются в раундах, используя удары руками и защитные действия. Важны точность, тайминг, работа
+          ног и умение навязывать свой темп поединка.</p>
+      </article>
+      <article class="card">
+        <h3>Что влияет на победу</h3>
+        <p>Судьи учитывают чистые попадания, контроль ринга, активность и защиту. Также большое значение имеют нокдауны
+          и способность удерживать преимущество до финального гонга.</p>
+      </article>
+      <article class="card stat-card">
+        <h3>Сводка боя</h3>
+        <ul>
+          <li>Точные удары: 86 — 79</li>
+          <li>Процент попаданий: 34% — 29%</li>
+          <li>Выигранные раунды: 6 — 4</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="table-section">
+      <div class="section-head">
+        <h2>Карточка судьи</h2>
+        <p>Вместе с пораундовыми оценками и комментариями.</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Раунд</th>
+            <th>Красный угол</th>
+            <th>Синий угол</th>
+            <th>Комментарий</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>10</td>
+            <td>9</td>
+            <td>Больше точных джебов</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>9</td>
+            <td>10</td>
+            <td>Лучше работал вторым номером</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>10</td>
+            <td>9</td>
+            <td>Контроль центра ринга</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>10</td>
+            <td>9</td>
+            <td>Серия в концовке раунда</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script>
+    fetch("/templates/header.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("header").innerHTML = data;
+      });
+
+    fetch("/templates/footer.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("footer").innerHTML = data;
+      });
+    let red = 0;
+    let blue = 0;
+    const redNode = document.getElementById('redScore');
+    const blueNode = document.getElementById('blueScore');
+
+    function renderCard() {
+      redNode.textContent = red;
+      blueNode.textContent = blue;
+    }
+
+    function scoreRound(corner) {
+      if (corner === 'red') {
+        red += 10;
+        blue += 9;
+      } else {
+        red += 9;
+        blue += 10;
+      }
+      renderCard();
+    }
+
+    function resetCard() {
+      red = 0;
+      blue = 0;
+      renderCard();
+    }
+  </script>
+</body>
+
+</html>

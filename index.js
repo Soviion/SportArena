@@ -7,7 +7,7 @@ const PORT = 3000;
 app.use(express.static('.'));           // раздаёт файлы из корня (html, css, js, images)
 
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+  res.sendFile(path.join(__dirname, 'site.html'));
 });
 
 app.listen(PORT, () => {

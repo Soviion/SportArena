@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SportArena — Футбол</title>
+  <link rel="stylesheet" href="/css/football.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚽</text></svg>">
+</head>
+
+<body>
+  <a href="#main" class="skip-link">Перейти к содержимому</a>
+  <div id="header"></div>
+
+  <main id="main" class="container page">
+    <section class="hero">
+      <div class="hero-content">
+        <p class="kicker">Футбол</p>
+        <h1>Главные матчи, форма команд и быстрая аналитика</h1>
+        <p class="lead">Футбол — самый массовый командный вид спорта. На этой странице собраны краткая информация,
+          актуальные показатели формы и компактная турнирная сводка.</p>
+      </div>
+      <img src="/images/footbol.jpg" alt="Футбольная арена" class="hero-image">
+    </section>
+
+    <section class="interactive-block">
+      <div>
+        <h2>Фильтр лиг</h2>
+        <p>Нажми на нужную лигу, чтобы быстро посмотреть только её матчи.</p>
+      </div>
+      <div class="chips" aria-label="Фильтр матчей">
+        <button class="chip active" data-league="all">Все</button>
+        <button class="chip" data-league="epl">АПЛ</button>
+        <button class="chip" data-league="laliga">Ла Лига</button>
+        <button class="chip" data-league="seriea">Серия A</button>
+      </div>
+      <div class="fixture-list">
+        <article class="fixture" data-league="epl"><span>19:00</span><strong>Арсенал — Челси</strong><em>АПЛ</em>
+        </article>
+        <article class="fixture" data-league="laliga"><span>20:30</span><strong>Реал Сосьедад — Севилья</strong><em>Ла
+            Лига</em></article>
+        <article class="fixture" data-league="seriea"><span>21:45</span><strong>Милан — Аталанта</strong><em>Серия
+            A</em></article>
+        <article class="fixture" data-league="epl"><span>22:00</span><strong>Ливерпуль — Тоттенхэм</strong><em>АПЛ</em>
+        </article>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <article class="card">
+        <h3>О виде спорта</h3>
+        <p>Матч длится 90 минут и делится на два тайма. Цель — забить больше мячей, чем соперник. Командная тактика,
+          прессинг, контроль мяча и скорость переходов играют ключевую роль.</p>
+      </article>
+      <article class="card">
+        <h3>Что важно в анализе</h3>
+        <p>Обычно смотрят на владение мячом, удары, xG, успешность передач, стандарты и форму последних пяти матчей. Эти
+          показатели помогают оценить стиль и эффективность команды.</p>
+      </article>
+      <article class="card stat-card">
+        <h3>Форма команды</h3>
+        <div class="mini-stats">
+          <div><span>Победы</span><strong>4</strong></div>
+          <div><span>Ничьи</span><strong>1</strong></div>
+          <div><span>Поражения</span><strong>0</strong></div>
+          <div><span>Голы</span><strong>11:4</strong></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="table-section">
+      <div class="section-head">
+        <h2>Таблица лидеров</h2>
+        <p>Сводка по футбольной лиге.</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Команда</th>
+            <th>Игры</th>
+            <th>Мячи</th>
+            <th>Очки</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Зенит</td>
+            <td>22</td>
+            <td>45-18</td>
+            <td>52</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Краснодар</td>
+            <td>22</td>
+            <td>41-20</td>
+            <td>49</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Динамо</td>
+            <td>22</td>
+            <td>39-24</td>
+            <td>44</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Локомотив</td>
+            <td>22</td>
+            <td>35-23</td>
+            <td>42</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>ЦСКА</td>
+            <td>22</td>
+            <td>32-21</td>
+            <td>40</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script>
+    fetch("/templates/header.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("header").innerHTML = data;
+      });
+
+    fetch("/templates/footer.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("footer").innerHTML = data;
+      });
+    const chips = document.querySelectorAll('.chip');
+    const fixtures = document.querySelectorAll('.fixture');
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(btn => btn.classList.remove('active'));
+        chip.classList.add('active');
+        const league = chip.dataset.league;
+
+        fixtures.forEach(item => {
+          item.style.display = league === 'all' || item.dataset.league === league ? 'grid' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>

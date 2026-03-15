@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SportArena — Теннис</title>
+  <link rel="stylesheet" href="/css/tennis.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎾</text></svg>">
+</head>
+
+<body>
+  <a href="#main" class="skip-link">Перейти к содержимому</a>
+  <div id="header"></div>
+
+  <main id="main" class="container page">
+    <section class="hero">
+      <div class="hero-content">
+        <p class="kicker">Теннис</p>
+        <h1>Розыгрыши, сеты и контроль темпа матча</h1>
+        <p class="lead">Теннис строится на качестве подачи, движении по корту и устойчивости в длинных розыгрышах. Даже
+          несколько удачных геймов подряд меняют динамику встречи.</p>
+      </div>
+      <img src="/images/tennis.jpg" alt="Трибуны спортивной арены" class="hero-image">
+    </section>
+
+    <section class="interactive-block tennis-board">
+      <div>
+        <h2>Собери свой счёт по сетам</h2>
+        <p>Выбери победителя сета и посмотри текущую картину матча.</p>
+      </div>
+      <div class="set-grid">
+        <div class="player">Игрок A <strong id="playerA">0</strong></div>
+        <div class="player">Игрок B <strong id="playerB">0</strong></div>
+      </div>
+      <div class="buttons">
+        <button onclick="winSet('a')">Сет игроку A</button>
+        <button onclick="winSet('b')">Сет игроку B</button>
+        <button class="muted" onclick="resetSets()">Сброс</button>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <article class="card">
+        <h3>О виде спорта</h3>
+        <p>Теннис бывает одиночным и парным. Исход матча часто определяется качеством первой подачи, глубиной приёма и
+          устойчивостью в решающих геймах.</p>
+      </article>
+      <article class="card">
+        <h3>Ключевые показатели</h3>
+        <p>Смотрят на процент первой подачи, виннеры, невынужденные ошибки, очки на приёме и реализацию брейк-пойнтов.
+          Это позволяет понять, кто контролирует розыгрыши.</p>
+      </article>
+      <article class="card stat-card">
+        <h3>Матчевая сводка</h3>
+        <ul>
+          <li>Эйсы: 9</li>
+          <li>Двойные ошибки: 2</li>
+          <li>Реализация брейков: 3/7</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="table-section">
+      <div class="section-head">
+        <h2>Результаты матчей</h2>
+        <p>Результаты последних игр.</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Матч</th>
+            <th>1 сет</th>
+            <th>2 сет</th>
+            <th>3 сет</th>
+            <th>Итог</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Иванов — Петров</td>
+            <td>6:4</td>
+            <td>3:6</td>
+            <td>6:2</td>
+            <td>2:1</td>
+          </tr>
+          <tr>
+            <td>Сидоров — Климов</td>
+            <td>7:6</td>
+            <td>6:3</td>
+            <td>—</td>
+            <td>2:0</td>
+          </tr>
+          <tr>
+            <td>Орлов — Беляев</td>
+            <td>4:6</td>
+            <td>6:2</td>
+            <td>7:5</td>
+            <td>2:1</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script>
+    fetch("/templates/header.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("header").innerHTML = data;
+      });
+
+    fetch("/templates/footer.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("footer").innerHTML = data;
+      });
+    let a = 0;
+    let b = 0;
+    const aNode = document.getElementById('playerA');
+    const bNode = document.getElementById('playerB');
+    function renderSets() {
+      aNode.textContent = a;
+      bNode.textContent = b;
+    }
+    function winSet(player) {
+      if (player === 'a') a += 1;
+      if (player === 'b') b += 1;
+      renderSets();
+    }
+    function resetSets() {
+      a = 0;
+      b = 0;
+      renderSets();
+    }
+  </script>
+</body>
+
+</html>

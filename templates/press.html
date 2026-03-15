@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пресс-релизы — SportArena</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: #f4f6f9;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: #4f6fad;
+            height: 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav a {
+            margin: 0 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .page {
+            padding: 50px 0 190px;
+        }
+
+        .page-card {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .lead {
+            color: #555;
+            margin-bottom: 24px;
+        }
+
+        .press-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .press-item {
+            padding: 18px 20px;
+            background: #f8fafc;
+            border-radius: 10px;
+            border-left: 4px solid #4f6fad;
+        }
+
+        .press-item h2 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .press-item p {
+            color: #4b5563;
+            margin-bottom: 10px;
+        }
+
+        .date {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .toggle-btn {
+            margin-top: 24px;
+            padding: 12px 18px;
+            background: #4f6fad;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .hidden-release {
+            display: none;
+            margin-top: 16px;
+        }
+
+        .footer {
+            background: #4f6fad;
+            color: white;
+            padding: 32px 0 28px;
+            margin-top: 80px;
+            font-size: 14px;
+        }
+
+        .footer .container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer a {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main class="page">
+        <div class="container">
+            <div class="page-card">
+                <h1>Пресс-релизы</h1>
+                <p class="lead">
+                    Раздел содержит краткие информационные публикации о новостях платформы, спортивных событиях и
+                    партнёрских инициативах.
+                </p>
+
+                <div class="press-list">
+                    <div class="press-item">
+                        <h2>Запуск обновленного раздела трансляций</h2>
+                        <p>На портале SportArena обновлен интерфейс просмотра спортивных трансляций и карточек событий.
+                        </p>
+                        <div class="date">Опубликовано: 12 марта 2026</div>
+                    </div>
+
+                    <div class="press-item">
+                        <h2>Расширение статистического блока</h2>
+                        <p>В таблицах сайта добавлены новые показатели для отображения турнирных позиций и результатов
+                            матчей.</p>
+                        <div class="date">Опубликовано: 5 марта 2026</div>
+                    </div>
+
+                    <div class="press-item hidden-release" id="hiddenRelease">
+                        <h2>Публикация новых информационных страниц</h2>
+                        <p>На сайте размещены дополнительные статические страницы с правовой и справочной информацией.
+                        </p>
+                        <div class="date">Опубликовано: 1 марта 2026</div>
+                    </div>
+
+                    <div class="press-item hidden-release" id="hiddenRelease">
+                        <h2>Публикация новых информационных страниц</h2>
+                        <p>На сайте размещены дополнительные статические страницы с правовой и справочной информацией.
+                        </p>
+                        <div class="date">Опубликовано: 1 марта 2026</div>
+                    </div>
+                </div>
+
+                <button class="toggle-btn" id="toggleBtn">Показать еще...</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            fetch("header.html")
+                .then(res => res.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
+                });
+
+            fetch("footer.html")
+                .then(res => res.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+
+        });
+        const toggleBtn = document.getElementById('toggleBtn');
+        const hiddenRelease = document.getElementById('hiddenRelease');
+
+        toggleBtn.addEventListener('click', () => {
+            const opened = hiddenRelease.style.display === 'block';
+            hiddenRelease.style.display = opened ? 'none' : 'block';
+            toggleBtn.textContent = opened ? 'Показать еще...' : 'Скрыть';
+        });
+    </script>
+</body>
+
+</html>

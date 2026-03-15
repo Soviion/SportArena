@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реклама — SportArena</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: #f4f6f9;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: #4f6fad;
+            height: 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav a {
+            margin: 0 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .page {
+            padding: 50px 0 300px;
+        }
+
+        .page-card {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .lead {
+            color: #555;
+            margin-bottom: 24px;
+        }
+
+        .ad-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .ad-card {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 20px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .ad-card:hover,
+        .ad-card.active {
+            border-color: #4f6fad;
+            transform: translateY(-3px);
+        }
+
+        .ad-card h2 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .ad-card p {
+            color: #4b5563;
+            font-size: 14px;
+        }
+
+        .result {
+            padding: 16px 18px;
+            background: #eaf1ff;
+            border-radius: 8px;
+            color: #1f2937;
+        }
+
+        .footer {
+            background: #4f6fad;
+            color: white;
+            padding: 32px 0 28px;
+            margin-top: 80px;
+            font-size: 14px;
+        }
+
+        .footer .container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer a {
+            color: white;
+        }
+
+        @media (max-width: 900px) {
+            .ad-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main class="page">
+        <div class="container">
+            <div class="page-card">
+                <h1>Реклама</h1>
+                <p class="lead">
+                    На портале SportArena доступны базовые рекламные размещения в информационных разделах, карточках
+                    событий и страницах трансляций.
+                </p>
+
+                <div class="ad-options">
+                    <div class="ad-card"
+                        data-text="Баннерное размещение подходит для визуального продвижения на основных страницах портала.">
+                        <h2>Баннеры</h2>
+                        <p>Размещение на главной странице и внутренних разделах.</p>
+                    </div>
+
+                    <div class="ad-card"
+                        data-text="Интеграция в трансляции используется для повышения охвата во время просмотра спортивного контента.">
+                        <h2>Интеграция в трансляции</h2>
+                        <p>Показ рекламных материалов в видеоплеере и вокруг него.</p>
+                    </div>
+
+                    <div class="ad-card"
+                        data-text="Партнерские публикации подходят для анонсов, обзоров и имиджевого присутствия на спортивной площадке.">
+                        <h2>Партнерские материалы</h2>
+                        <p>Публикация материалов рекламного и информационного характера.</p>
+                    </div>
+                </div>
+
+                <div class="result" id="result">
+                    Выберите формат размещения, чтобы увидеть краткое описание.
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            fetch("header.html")
+                .then(res => res.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
+                });
+
+            fetch("footer.html")
+                .then(res => res.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+
+        });
+        const cards = document.querySelectorAll('.ad-card');
+        const result = document.getElementById('result');
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                cards.forEach(item => item.classList.remove('active'));
+                card.classList.add('active');
+                result.textContent = card.dataset.text;
+            });
+        });
+    </script>
+</body>
+
+</html>

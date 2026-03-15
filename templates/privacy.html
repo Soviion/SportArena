@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Политика конфиденциальности — SportArena</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: #f4f6f9;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: #4f6fad;
+            height: 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav a {
+            margin: 0 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .page {
+            padding: 50px 0 100px;
+        }
+
+        .page-card {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .lead {
+            color: #555;
+            margin-bottom: 24px;
+        }
+
+        .policy-item {
+            margin-bottom: 14px;
+            padding: 16px 18px;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+
+        .policy-item strong {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .accept-box {
+            margin-top: 24px;
+            padding: 16px 18px;
+            background: #eaf1ff;
+            border-radius: 8px;
+        }
+
+        .accept-box label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .status {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #374151;
+        }
+
+        .footer {
+            background: #4f6fad;
+            color: white;
+            padding: 32px 0 28px;
+            margin-top: 80px;
+            font-size: 14px;
+        }
+
+        .footer .container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer a {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main class="page">
+        <div class="container">
+            <div class="page-card">
+                <h1>Политика конфиденциальности</h1>
+                <p class="lead">
+                    Данная страница содержит краткую информацию о принципах обработки пользовательских данных на портале
+                    SportArena.
+                </p>
+
+                <div class="policy-item">
+                    <strong>Сбор данных</strong>
+                    На сайте могут обрабатываться технические данные, необходимые для работы страниц, навигации и
+                    обратной связи.
+                </div>
+
+                <div class="policy-item">
+                    <strong>Использование данных</strong>
+                    Данные используются исключительно для функционирования сервиса, улучшения пользовательского опыта и
+                    обработки обращений.
+                </div>
+
+                <div class="policy-item">
+                    <strong>Защита информации</strong>
+                    Администрация сайта принимает разумные меры по защите передаваемой и хранимой информации.
+                </div>
+
+                <div class="accept-box">
+                    <label>
+                        <input type="checkbox" id="acceptCheckbox">
+                        <span>Я ознакомился с общими положениями политики конфиденциальности</span>
+                    </label>
+                    <div class="status" id="statusText">Статус: подтверждение не выбрано.</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            fetch("header.html")
+                .then(res => res.text())
+                .then(data => {
+                    document.getElementById("header").innerHTML = data;
+                });
+
+            fetch("footer.html")
+                .then(res => res.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                });
+
+        });
+        const checkbox = document.getElementById('acceptCheckbox');
+        const statusText = document.getElementById('statusText');
+
+        checkbox.addEventListener('change', () => {
+            statusText.textContent = checkbox.checked
+                ? 'Статус: пользователь ознакомился с политикой.'
+                : 'Статус: подтверждение не выбрано.';
+        });
+    </script>
+</body>
+
+</html>
