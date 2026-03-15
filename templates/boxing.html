@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SportArena — Бокс</title>
   <link rel="stylesheet" href="/css/boxing.css">
+  <link rel="stylesheet" href="/css/variables.css">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥊</text></svg>">
 </head>
@@ -109,29 +110,19 @@
   <div id="footer"></div>
 
   <script>
-    fetch("/templates/header.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("header").innerHTML = data;
-      });
-
-    fetch("/templates/footer.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("footer").innerHTML = data;
-      });
     let red = 0;
     let blue = 0;
-    const redNode = document.getElementById('redScore');
-    const blueNode = document.getElementById('blueScore');
 
     function renderCard() {
-      redNode.textContent = red;
-      blueNode.textContent = blue;
+      const redNode = document.getElementById("redScore");
+      const blueNode = document.getElementById("blueScore");
+
+      if (redNode) redNode.textContent = red;
+      if (blueNode) blueNode.textContent = blue;
     }
 
     function scoreRound(corner) {
-      if (corner === 'red') {
+      if (corner === "red") {
         red += 10;
         blue += 9;
       } else {
@@ -146,6 +137,42 @@
       blue = 0;
       renderCard();
     }
+
+    function initBurgerMenu() {
+      const burgerBtn = document.getElementById("burgerBtn");
+      const mobileNav = document.getElementById("mobileNav");
+
+      if (!burgerBtn || !mobileNav) return;
+
+      burgerBtn.addEventListener("click", () => {
+        mobileNav.classList.toggle("active");
+        burgerBtn.textContent = mobileNav.classList.contains("active") ? "✕" : "☰";
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 767) {
+          mobileNav.classList.remove("active");
+          burgerBtn.textContent = "☰";
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      fetch("/templates/header.html")
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById("header").innerHTML = data;
+          initBurgerMenu();
+        });
+
+      fetch("/templates/footer.html")
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById("footer").innerHTML = data;
+        });
+
+      renderCard();
+    });
   </script>
 </body>
 

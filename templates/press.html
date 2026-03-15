@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Пресс-релизы — SportArena</title>
+    <link rel="stylesheet" href="/css/variables.css">
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
     <style>
@@ -15,49 +16,21 @@
         }
 
         body {
-            font-family: 'Inter', Arial, sans-serif;
-            background: #f4f6f9;
-            color: #1f2937;
+            font-family: var(--font-family-main, Arial, sans-serif);
+            background: var(--color-background, #f4f6f9);
+            color: var(--color-text, #1f2937);
             line-height: 1.6;
         }
 
         .container {
+            width: 100%;
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
         }
 
-        .header {
-            background: #4f6fad;
-            height: 80px;
-            display: flex;
-            align-items: center;
-        }
-
-        .header .container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 100%;
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: 700;
-            color: white;
-            text-decoration: none;
-        }
-
-        .nav a {
-            margin: 0 18px;
-            color: white;
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: 500;
-        }
-
         .page {
-            padding: 50px 0 190px;
+            padding: 50px 0 100px;
         }
 
         .page-card {
@@ -117,27 +90,49 @@
 
         .hidden-release {
             display: none;
-            margin-top: 16px;
         }
 
-        .footer {
-            background: #4f6fad;
-            color: white;
-            padding: 32px 0 28px;
-            margin-top: 80px;
-            font-size: 14px;
-        }
+        @media (max-width: 767px) {
+            .container {
+                padding: 0 16px;
+            }
 
-        .footer .container {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            align-items: center;
-            text-align: center;
-        }
+            .page {
+                padding: 28px 0 50px;
+            }
 
-        .footer a {
-            color: white;
+            .page-card {
+                padding: 18px;
+                border-radius: 10px;
+            }
+
+            h1 {
+                font-size: 24px;
+                margin-bottom: 12px;
+            }
+
+            .lead {
+                font-size: 14px;
+                margin-bottom: 18px;
+            }
+
+            .press-item {
+                padding: 14px 16px;
+            }
+
+            .press-item h2 {
+                font-size: 16px;
+            }
+
+            .press-item p,
+            .date {
+                font-size: 14px;
+            }
+
+            .toggle-btn {
+                width: 100%;
+                padding: 12px;
+            }
         }
     </style>
 </head>
@@ -169,18 +164,17 @@
                         <div class="date">Опубликовано: 5 марта 2026</div>
                     </div>
 
-                    <div class="press-item hidden-release" id="hiddenRelease">
+                    <div class="press-item hidden-release">
                         <h2>Публикация новых информационных страниц</h2>
                         <p>На сайте размещены дополнительные статические страницы с правовой и справочной информацией.
                         </p>
                         <div class="date">Опубликовано: 1 марта 2026</div>
                     </div>
 
-                    <div class="press-item hidden-release" id="hiddenRelease">
-                        <h2>Публикация новых информационных страниц</h2>
-                        <p>На сайте размещены дополнительные статические страницы с правовой и справочной информацией.
-                        </p>
-                        <div class="date">Опубликовано: 1 марта 2026</div>
+                    <div class="press-item hidden-release">
+                        <h2>Расширение информационного блока платформы</h2>
+                        <p>На портале добавлены новые страницы для рекламной, правовой и справочной информации.</p>
+                        <div class="date">Опубликовано: 28 февраля 2026</div>
                     </div>
                 </div>
 
@@ -192,29 +186,51 @@
     <div id="footer"></div>
 
     <script>
+        function initBurgerMenu() {
+            const burgerBtn = document.getElementById("burgerBtn");
+            const mobileNav = document.getElementById("mobileNav");
+
+            if (!burgerBtn || !mobileNav) return;
+
+            burgerBtn.addEventListener("click", () => {
+                mobileNav.classList.toggle("active");
+                burgerBtn.textContent = mobileNav.classList.contains("active") ? "✕" : "☰";
+            });
+
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 767) {
+                    mobileNav.classList.remove("active");
+                    burgerBtn.textContent = "☰";
+                }
+            });
+        }
 
         document.addEventListener("DOMContentLoaded", () => {
-
-            fetch("header.html")
+            fetch("/templates/header.html")
                 .then(res => res.text())
                 .then(data => {
                     document.getElementById("header").innerHTML = data;
+                    initBurgerMenu();
                 });
 
-            fetch("footer.html")
+            fetch("/templates/footer.html")
                 .then(res => res.text())
                 .then(data => {
                     document.getElementById("footer").innerHTML = data;
                 });
 
-        });
-        const toggleBtn = document.getElementById('toggleBtn');
-        const hiddenRelease = document.getElementById('hiddenRelease');
+            const toggleBtn = document.getElementById("toggleBtn");
+            const hiddenReleases = document.querySelectorAll(".hidden-release");
 
-        toggleBtn.addEventListener('click', () => {
-            const opened = hiddenRelease.style.display === 'block';
-            hiddenRelease.style.display = opened ? 'none' : 'block';
-            toggleBtn.textContent = opened ? 'Показать еще...' : 'Скрыть';
+            toggleBtn.addEventListener("click", () => {
+                const opened = hiddenReleases[0].style.display === "block";
+
+                hiddenReleases.forEach(item => {
+                    item.style.display = opened ? "none" : "block";
+                });
+
+                toggleBtn.textContent = opened ? "Показать еще..." : "Скрыть";
+            });
         });
     </script>
 </body>

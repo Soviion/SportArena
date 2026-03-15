@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SportArena — Теннис</title>
   <link rel="stylesheet" href="/css/tennis.css">
+  <link rel="stylesheet" href="/css/variables.css">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎾</text></svg>">
 </head>
@@ -107,35 +108,64 @@
   <div id="footer"></div>
 
   <script>
-    fetch("/templates/header.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("header").innerHTML = data;
-      });
-
-    fetch("/templates/footer.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("footer").innerHTML = data;
-      });
     let a = 0;
     let b = 0;
-    const aNode = document.getElementById('playerA');
-    const bNode = document.getElementById('playerB');
+
     function renderSets() {
-      aNode.textContent = a;
-      bNode.textContent = b;
+      const aNode = document.getElementById("playerA");
+      const bNode = document.getElementById("playerB");
+
+      if (aNode) aNode.textContent = a;
+      if (bNode) bNode.textContent = b;
     }
+
     function winSet(player) {
-      if (player === 'a') a += 1;
-      if (player === 'b') b += 1;
+      if (player === "a") a += 1;
+      if (player === "b") b += 1;
       renderSets();
     }
+
     function resetSets() {
       a = 0;
       b = 0;
       renderSets();
     }
+
+    function initBurgerMenu() {
+      const burgerBtn = document.getElementById("burgerBtn");
+      const mobileNav = document.getElementById("mobileNav");
+
+      if (!burgerBtn || !mobileNav) return;
+
+      burgerBtn.addEventListener("click", () => {
+        mobileNav.classList.toggle("active");
+        burgerBtn.textContent = mobileNav.classList.contains("active") ? "✕" : "☰";
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 767) {
+          mobileNav.classList.remove("active");
+          burgerBtn.textContent = "☰";
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      fetch("/templates/header.html")
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById("header").innerHTML = data;
+          initBurgerMenu();
+        });
+
+      fetch("/templates/footer.html")
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById("footer").innerHTML = data;
+        });
+
+      renderSets();
+    });
   </script>
 </body>
 

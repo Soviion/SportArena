@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SportArena — Хоккей</title>
   <link rel="stylesheet" href="/css/hockey.css">
+  <link rel="stylesheet" href="/css/variables.css">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏒</text></svg>">
 </head>
@@ -125,28 +126,20 @@
   <div id="footer"></div>
 
   <script>
-    fetch("/templates/header.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("header").innerHTML = data;
-      });
-
-    fetch("/templates/footer.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("footer").innerHTML = data;
-      });
     let home = 0;
     let away = 0;
 
     function render() {
-      document.getElementById('homeScore').textContent = home;
-      document.getElementById('awayScore').textContent = away;
+      const homeScore = document.getElementById("homeScore");
+      const awayScore = document.getElementById("awayScore");
+
+      if (homeScore) homeScore.textContent = home;
+      if (awayScore) awayScore.textContent = away;
     }
 
     function changeScore(team, value) {
-      if (team === 'home') home += value;
-      if (team === 'away') away += value;
+      if (team === "home") home += value;
+      if (team === "away") away += value;
       render();
     }
 
@@ -155,6 +148,42 @@
       away = 0;
       render();
     }
+
+    function initBurgerMenu() {
+      const burgerBtn = document.getElementById("burgerBtn");
+      const mobileNav = document.getElementById("mobileNav");
+
+      if (!burgerBtn || !mobileNav) return;
+
+      burgerBtn.addEventListener("click", () => {
+        mobileNav.classList.toggle("active");
+        burgerBtn.textContent = mobileNav.classList.contains("active") ? "✕" : "☰";
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 767) {
+          mobileNav.classList.remove("active");
+          burgerBtn.textContent = "☰";
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      fetch("/templates/header.html")
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById("header").innerHTML = data;
+          initBurgerMenu();
+        });
+
+      fetch("/templates/footer.html")
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById("footer").innerHTML = data;
+        });
+
+      render();
+    });
   </script>
 </body>
 
