@@ -1,36 +1,27 @@
 :root {
-    /* Цвета */
-    --color-primary: #2c3e50;
-    --color-secondary: #3498db;
-    --color-accent: #e74c3c;
     --color-background: #ecf0f1;
     --color-text: #333333;
     --color-white: #ffffff;
 
-    /* Типографика */
     --font-family-main: Arial, sans-serif;
     --font-size-sm: 0.875rem;
     --font-size-base: 1rem;
     --font-size-lg: 1.25rem;
     --font-size-xl: 1.5rem;
 
-    /* Отступы */
     --spacing-xs: 0.5rem;
     --spacing-sm: 1rem;
     --spacing-md: 1.5rem;
     --spacing-lg: 2rem;
 
-    /* Контейнер */
     --container-width: 1200px;
     --container-padding: 20px;
 
-    /* Радиусы и тени */
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 20px;
     --shadow-main: 0 4px 15px rgba(0, 0, 0, 0.06);
 
-    /* Breakpoints */
     --breakpoint-tablet: 768px;
     --breakpoint-desktop: 1024px;
 }
