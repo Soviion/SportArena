@@ -313,6 +313,7 @@ function initBasicEvents() {
         return;
       }
 
+
       if (!validateEmail(email)) {
         showError(emailInput, "Введите корректный email");
         return;
