@@ -253,11 +253,70 @@
             </table>
         </section>
 
+        <section class="sport-tools">
+            <h2 class="section-title">Интерактивные инструменты SportArena</h2>
+
+            <div class="sport-tools__grid">
+                <article class="tool-card">
+                    <h3>Таблица результатов</h3>
+
+                    <div class="results-controls">
+                        <button id="sortByTeam" type="button">Сортировать по команде</button>
+                        <button id="sortByPoints" type="button">Сортировать по очкам</button>
+                    </div>
+
+                    <table class="results-table" id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th>Команда</th>
+                                <th>Игры</th>
+                                <th>Очки</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody"></tbody>
+                    </table>
+                </article>
+
+                <article class="tool-card">
+                    <h3>Счетчик матчей в реальном времени</h3>
+                    <p class="live-counter-text">
+                        Количество матчей на странице:
+                        <span id="liveMatchCounter">0</span>
+                    </p>
+                    <button id="addDemoMatch" type="button">Добавить тестовый матч</button>
+                </article>
+
+                <article class="tool-card">
+                    <h3>Голосование за лучшего игрока</h3>
+
+                    <form id="playerVoteForm" class="vote-form">
+                        <label for="playerSelect">Выберите игрока:</label>
+                        <select id="playerSelect" name="player">
+                            <option value="Лионель Месси">Лионель Месси</option>
+                            <option value="Килиан Мбаппе">Килиан Мбаппе</option>
+                            <option value="Эрлинг Холанд">Эрлинг Холанд</option>
+                        </select>
+
+                        <button type="submit">Проголосовать</button>
+                    </form>
+
+                    <div id="voteMessage" class="vote-message"></div>
+
+                    <div class="vote-results">
+                        <p>Лионель Месси: <span id="votes-messi">0</span></p>
+                        <p>Килиан Мбаппе: <span id="votes-mbappe">0</span></p>
+                        <p>Эрлинг Холанд: <span id="votes-haaland">0</span></p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
     </main>
 
-
+    <sctipt src="js/utils//helpers.js"></sctipt>
+    <sctipt src="js/components/modal.js"></sctipt>
     <div id="footer"></div>
-    <script src="js/script.js"></script>
+    <script type="module" src="js/script.js"></script>
 </body>
 
 </html>

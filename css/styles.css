@@ -485,3 +485,117 @@ img {
         gap: 40px;
     }
 }
+
+.site-notification {
+    font-weight: 600;
+}
+
+.card-highlighted {
+    outline: 2px solid rgba(139, 92, 246, 0.6);
+}
+
+.status-emphasis {
+    letter-spacing: 0.2px;
+}
+
+.selected-card {
+    position: relative;
+}
+
+.card-delegated-active {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.subscription-section {
+    margin-top: 28px;
+    padding: 24px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sport-tools {
+    margin-top: 32px;
+    margin-bottom: 32px;
+}
+
+.sport-tools__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.tool-card {
+    padding: 20px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.results-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.results-controls button,
+.vote-form button,
+#addDemoMatch {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.results-table th,
+.results-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.results-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.live-counter-text {
+    font-size: 18px;
+    margin-bottom: 14px;
+}
+
+#liveMatchCounter {
+    font-weight: 700;
+    color: #8b5cf6;
+}
+
+.vote-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.vote-form select {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+.vote-message {
+    min-height: 24px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.vote-results p {
+    margin: 6px 0;
+}
