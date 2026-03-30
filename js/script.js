@@ -199,9 +199,7 @@ function workWithClassesAndStyles() {
 // БАЗОВЫЕ СОБЫТИЯ
 
 function initBasicEvents() {
-  /* =========================
-     КНОПКА: показать/скрыть статистику
-  ========================= */
+
   const dynamicButton = document.querySelector(".dynamic-main-btn");
   const statisticsSection = document.querySelector(".statistics");
 
@@ -218,9 +216,7 @@ function initBasicEvents() {
     });
   }
 
-  /* =========================
-     КЛИК ПО КАРТОЧКАМ
-  ========================= */
+
   const cards = document.querySelectorAll(".card");
 
   cards.forEach((card) => {
@@ -239,9 +235,7 @@ function initBasicEvents() {
     });
   });
 
-  /* =========================
-     INPUT: поиск (если есть)
-  ========================= */
+
   const searchInput = document.getElementById("searchInput");
 
   if (searchInput) {
@@ -250,9 +244,7 @@ function initBasicEvents() {
     });
   }
 
-  /* =========================
-     INPUT: имя (валидация в реальном времени)
-  ========================= */
+
   const nameInput = document.getElementById("subscriberName");
 
   if (nameInput) {
@@ -262,9 +254,7 @@ function initBasicEvents() {
     });
   }
 
-  /* =========================
-     EMAIL: blur (валидация)
-  ========================= */
+
   const emailInput = document.getElementById("subscriberEmail");
 
   if (emailInput) {
@@ -282,9 +272,7 @@ function initBasicEvents() {
     });
   }
 
-  /* =========================
-     SUBMIT: форма подписки
-  ========================= */
+
   const subscriptionForm = document.getElementById("subscriptionForm");
 
   if (subscriptionForm) {
@@ -394,9 +382,6 @@ function addCardButtons() {
   });
 }
 
-/* =========================
-   ТВОИ ИСХОДНЫЕ ФУНКЦИИ
-========================= */
 function initBurgerMenu() {
   const burgerBtn = document.getElementById("burgerBtn");
   const mobileNav = document.getElementById("mobileNav");
